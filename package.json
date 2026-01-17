@@ -1,0 +1,16 @@
+{
+  "name": "datetime-webapp",
+  "version": "1.0.0",
+  "description": "Web application to display current date and time from OS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["datetime", "webapp"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
