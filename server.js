@@ -30,7 +30,17 @@ app.get('/api/datetime', (req, res) => {
     const timeString = now.toLocaleTimeString('en-US', timeOptions);
     
     // Get timezone
-    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const timezoneOptions = Intl.DateTimeFormat().resolvedOptions();
+    let timezone = timezoneOptions.timeZone;
+    
+    // Fallback if timezone is not available
+    if (!timezone) {
+        const offset = -now.getTimezoneOffset();
+        const offsetHours = Math.floor(Math.abs(offset) / 60);
+        const offsetMinutes = Math.abs(offset) % 60;
+        const sign = offset >= 0 ? '+' : '-';
+        timezone = `UTC${sign}${String(offsetHours).padStart(2, '0')}:${String(offsetMinutes).padStart(2, '0')}`;
+    }
     
     res.json({
         date: dateString,
@@ -40,6 +50,12 @@ app.get('/api/datetime', (req, res) => {
     });
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
+// Export app for testing
+module.exports = app;
+
+// Only start server if this file is run directly (not in tests)
+if (require.main === module) {
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+    });
+}

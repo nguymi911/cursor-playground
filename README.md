@@ -36,10 +36,38 @@ http://localhost:3000
 
 The server will start on port 3000 by default. You can change the port by setting the `PORT` environment variable.
 
+## Testing
+
+The project includes a comprehensive test suite using Jest and Supertest.
+
+### Running Tests
+
+Run all tests:
+```bash
+npm test
+```
+
+Run tests in watch mode (automatically re-runs tests when files change):
+```bash
+npm run test:watch
+```
+
+### Test Coverage
+
+The test suite includes:
+- API endpoint tests (response status, JSON format, data validation)
+- Date/time format validation
+- Timezone handling (supports both IANA timezones and UTC offsets)
+- Static file serving tests
+- Current date/time accuracy verification
+
+All tests should pass before committing code changes.
+
 ## Project Structure
 
 ```
 ├── server.js          # Express server with datetime API endpoint
+├── server.test.js     # Unit tests for the API and static file serving
 ├── index.html         # Main HTML page
 ├── styles.css         # CSS styling
 ├── script.js          # Client-side JavaScript for fetching and displaying datetime
@@ -65,6 +93,8 @@ Response format:
 
 - **Node.js** - Runtime environment
 - **Express** - Web framework
+- **Jest** - Testing framework
+- **Supertest** - HTTP assertion library for API testing
 - **HTML/CSS/JavaScript** - Frontend
 
 ## License
