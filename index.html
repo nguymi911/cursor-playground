@@ -14,6 +14,24 @@
             <div class="time" id="timeDisplay"></div>
             <div class="timezone" id="timezoneDisplay"></div>
         </div>
+        <button class="calendar-button" id="calendarButton">Show Calendar</button>
+        <div class="calendar-container" id="calendarContainer" style="display: none;">
+            <div class="calendar-header">
+                <button class="calendar-nav" id="prevMonth">‹</button>
+                <h2 class="calendar-month-year" id="monthYear"></h2>
+                <button class="calendar-nav" id="nextMonth">›</button>
+            </div>
+            <div class="calendar-weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+            <div class="calendar-days" id="calendarDays"></div>
+        </div>
     </div>
     <script src="script.js"></script>
 </body>
